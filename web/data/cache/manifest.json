@@ -21,7 +21,7 @@
   },
   "web-map-renderers": {
     "repo": "warefeats/web-map-renderers",
-    "ref": "4fb4803fe1b8a6f84204ef046ae90bf249a9e9e2"
+    "ref": "c4d3962378eca13e1d035de4092c775fa845ec1c"
   },
   "archive-tile-servers": {
     "repo": "warefeats/archive-tile-servers",
