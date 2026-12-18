@@ -1604,6 +1604,1577 @@
   "runnerUrl": "https://github.com/warefeats/web-map-renderers",
   "runs": [
     {
+      "id": "2026-12-18-radeon-680m-win11",
+      "label": "Radeon 680M / Windows 11, 2026-12-18",
+      "fleet": true,
+      "environment": {
+        "machine": "BOSGAME EffiZen ARB19B mini PC",
+        "chip": "AMD Ryzen 7 6800H with Radeon Graphics",
+        "cores": "8 cores / 16 threads",
+        "memory": "24 GB at 4800 MT/s",
+        "os": "Microsoft Windows 11 Pro 26H2 (build 26300)",
+        "arch": "x64",
+        "runtime": "Playwright 1.65.1 Chromium 159.0.8154.6 headless shell; Bun 1.4.5 harness and loopback static server",
+        "gpu": "AMD Radeon 680M, integrated in the Ryzen 7 6800H, driver 32.0.21030.2001 (2025-09-24)",
+        "browser": "Chromium 159.0.8154.6, ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11); flags --use-angle=d3d11 --use-gl=angle --ignore-gpu-blocklist --disable-gpu-vsync --disable-frame-rate-limit --disable-background-timer-throttling --disable-renderer-backgrounding",
+        "display": "1280x800 at 1x, offscreen; 1920x1080 at 59 Hz attached"
+      },
+      "protocol": {
+        "warmups": 2,
+        "runs": 15,
+        "processModel": "One Chromium process for startup and frame time, fresh browser context per pass, candidates interleaved and rotated each pass; 15 memory samples with a fresh browser process each; every request outside loopback fails at the resolver and any attempt invalidates the run",
+        "cacheState": "Fresh context per pass, no HTTP cache; timing passes run with maxTileCacheSize 10000 so the warm traversal is warm, memory samples with each library's default tile cache; tiles served gzip from one MBTiles by the harness",
+        "output": "The map's own events timed with performance.now() under cross-origin isolation; Playwright screenshots and queryRenderedFeatures for the parity gate; process memory from the OS"
+      },
+      "publishedAt": "2026-12-18",
+      "sections": [
+        {
+          "id": "startup",
+          "title": "Startup timeline",
+          "deck": "From script tag to a drawn map of Berlin Mitte at z11, read from the events every build fires: bundle import, style load, first tile, load, first idle. The headline mark is load with fades off, because the builds disagree about whether a fade counts. Plus 5,000 GeoJSON polygons added to the settled map.",
+          "unit": "ms",
+          "lowerIsBetter": true,
+          "verdict": {
+            "winnerId": "mapbox-gl-1-13",
+            "headline": "Mapbox GL JS 1.13 drew the first complete frame in 206 ms on average; MapLibre GL JS 5 took 412 ms (2.00x)",
+            "summary": "Time from map construction to the load event with fades off, one sample per measured pass, fresh browser context every pass."
+          },
+          "candidates": [
+            {
+              "id": "mapbox-gl-1-13",
+              "name": "Mapbox GL JS 1.13",
+              "version": "1.13.3",
+              "color": "#4264FB",
+              "homepage": "https://github.com/mapbox/mapbox-gl-js/tree/v1.13.3",
+              "statistics": {
+                "medianMs": 201.735,
+                "meanMs": 206.128,
+                "minMs": 195.285,
+                "maxMs": 270.6
+              },
+              "samplesMs": [
+                205.81,
+                270.6,
+                203.545,
+                201.33,
+                202.465,
+                204.615,
+                195.285,
+                200.455,
+                200.25,
+                201.735,
+                203.115,
+                199.545,
+                199.425,
+                204.945,
+                198.8
+              ],
+              "metrics": {
+                "import-mean": {
+                  "value": 24.7,
+                  "unit": "ms",
+                  "label": "Bundle import mean"
+                },
+                "style-load-mean": {
+                  "value": 35.8,
+                  "unit": "ms",
+                  "label": "Style load mean"
+                },
+                "first-tile-mean": {
+                  "value": 152.4,
+                  "unit": "ms",
+                  "label": "First tile mean"
+                },
+                "load-mean": {
+                  "value": 212.6,
+                  "unit": "ms",
+                  "label": "Load, default fade mean"
+                },
+                "first-idle-mean": {
+                  "value": 658.3,
+                  "unit": "ms",
+                  "label": "First idle, default fade mean"
+                },
+                "load-no-fade-mean": {
+                  "value": 206.1,
+                  "unit": "ms",
+                  "label": "Load with fades off, mean"
+                },
+                "first-idle-no-fade-mean": {
+                  "value": 211.6,
+                  "unit": "ms",
+                  "label": "First idle with fades off, mean"
+                },
+                "geojson-5k-mean": {
+                  "value": 315.9,
+                  "unit": "ms",
+                  "label": "5,000 building polygons added until idle, mean"
+                },
+                "bundle-raw": {
+                  "value": 767202,
+                  "unit": "B",
+                  "label": "JavaScript served, uncompressed"
+                },
+                "bundle-gzip": {
+                  "value": 196495,
+                  "unit": "B",
+                  "label": "JavaScript served, gzip -9"
+                },
+                "bundle-brotli": {
+                  "value": 162298,
+                  "unit": "B",
+                  "label": "JavaScript served, brotli 11"
+                },
+                "tile-requests": {
+                  "value": 411,
+                  "unit": "requests",
+                  "label": "Tile requests per pass"
+                },
+                "workers": {
+                  "value": 6,
+                  "unit": "workers",
+                  "label": "Web Workers the library started by default"
+                }
+              }
+            },
+            {
+              "id": "maplibre-gl-5",
+              "name": "MapLibre GL JS 5",
+              "version": "5.24.1",
+              "color": "#295DAA",
+              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
+              "statistics": {
+                "medianMs": 406.625,
+                "meanMs": 412.481,
+                "minMs": 397.125,
+                "maxMs": 492.55
+              },
+              "samplesMs": [
+                404.36,
+                407.47,
+                405.8,
+                400.445,
+                420.02,
+                420.255,
+                409.745,
+                403.135,
+                397.125,
+                407.335,
+                400.78,
+                407.57,
+                492.55,
+                404,
+                406.625
+              ],
+              "metrics": {
+                "import-mean": {
+                  "value": 32,
+                  "unit": "ms",
+                  "label": "Bundle import mean"
+                },
+                "style-load-mean": {
+                  "value": 37.1,
+                  "unit": "ms",
+                  "label": "Style load mean"
+                },
+                "first-tile-mean": {
+                  "value": 339.6,
+                  "unit": "ms",
+                  "label": "First tile mean"
+                },
+                "load-mean": {
+                  "value": 411.4,
+                  "unit": "ms",
+                  "label": "Load, default fade mean"
+                },
+                "first-idle-mean": {
+                  "value": 417.3,
+                  "unit": "ms",
+                  "label": "First idle, default fade mean"
+                },
+                "load-no-fade-mean": {
+                  "value": 412.5,
+                  "unit": "ms",
+                  "label": "Load with fades off, mean"
+                },
+                "first-idle-no-fade-mean": {
+                  "value": 418.7,
+                  "unit": "ms",
+                  "label": "First idle with fades off, mean"
+                },
+                "geojson-5k-mean": {
+                  "value": 381.1,
+                  "unit": "ms",
+                  "label": "5,000 building polygons added until idle, mean"
+                },
+                "bundle-raw": {
+                  "value": 1058059,
+                  "unit": "B",
+                  "label": "JavaScript served, uncompressed"
+                },
+                "bundle-gzip": {
+                  "value": 276741,
+                  "unit": "B",
+                  "label": "JavaScript served, gzip -9"
+                },
+                "bundle-brotli": {
+                  "value": 224878,
+                  "unit": "B",
+                  "label": "JavaScript served, brotli 11"
+                },
+                "tile-requests": {
+                  "value": 221,
+                  "unit": "requests",
+                  "label": "Tile requests per pass"
+                },
+                "workers": {
+                  "value": 1,
+                  "unit": "workers",
+                  "label": "Web Workers the library started by default"
+                }
+              }
+            },
+            {
+              "id": "maplibre-gl-6",
+              "name": "MapLibre GL JS 6",
+              "version": "6.22.0",
+              "color": "#3FB1CE",
+              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
+              "statistics": {
+                "medianMs": 299.995,
+                "meanMs": 301.054,
+                "minMs": 295.975,
+                "maxMs": 308.805
+              },
+              "samplesMs": [
+                297.69,
+                295.975,
+                299.71,
+                303.44,
+                304.47,
+                306.205,
+                303.635,
+                300.135,
+                297.735,
+                297.825,
+                299.12,
+                297.985,
+                303.08,
+                299.995,
+                308.805
+              ],
+              "metrics": {
+                "import-mean": {
+                  "value": 32.1,
+                  "unit": "ms",
+                  "label": "Bundle import mean"
+                },
+                "style-load-mean": {
+                  "value": 36.5,
+                  "unit": "ms",
+                  "label": "Style load mean"
+                },
+                "first-tile-mean": {
+                  "value": 243.6,
+                  "unit": "ms",
+                  "label": "First tile mean"
+                },
+                "load-mean": {
+                  "value": 305.4,
+                  "unit": "ms",
+                  "label": "Load, default fade mean"
+                },
+                "first-idle-mean": {
+                  "value": 311.8,
+                  "unit": "ms",
+                  "label": "First idle, default fade mean"
+                },
+                "load-no-fade-mean": {
+                  "value": 301.1,
+                  "unit": "ms",
+                  "label": "Load with fades off, mean"
+                },
+                "first-idle-no-fade-mean": {
+                  "value": 307.3,
+                  "unit": "ms",
+                  "label": "First idle with fades off, mean"
+                },
+                "geojson-5k-mean": {
+                  "value": 271.5,
+                  "unit": "ms",
+                  "label": "5,000 building polygons added until idle, mean"
+                },
+                "bundle-raw": {
+                  "value": 1655186,
+                  "unit": "B",
+                  "label": "JavaScript served, uncompressed"
+                },
+                "bundle-gzip": {
+                  "value": 457448,
+                  "unit": "B",
+                  "label": "JavaScript served, gzip -9"
+                },
+                "bundle-brotli": {
+                  "value": 375964,
+                  "unit": "B",
+                  "label": "JavaScript served, brotli 11"
+                },
+                "tile-requests": {
+                  "value": 451,
+                  "unit": "requests",
+                  "label": "Tile requests per pass"
+                },
+                "workers": {
+                  "value": 1,
+                  "unit": "workers",
+                  "label": "Web Workers the library started by default"
+                }
+              }
+            }
+          ],
+          "tests": [
+            {
+              "id": "load-no-fade",
+              "title": "Load, fades off",
+              "description": "Map constructed until the load event with fadeDuration 0: style, every tile in the view fetched and parsed, everything drawn once. The one startup mark that means the same amount of work in all three builds.",
+              "unit": "ms",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 206.1,
+                  "samples": [
+                    205.81,
+                    270.6,
+                    203.545,
+                    201.33,
+                    202.465,
+                    204.615,
+                    195.285,
+                    200.455,
+                    200.25,
+                    201.735,
+                    203.115,
+                    199.545,
+                    199.425,
+                    204.945,
+                    198.8
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 412.5,
+                  "samples": [
+                    404.36,
+                    407.47,
+                    405.8,
+                    400.445,
+                    420.02,
+                    420.255,
+                    409.745,
+                    403.135,
+                    397.125,
+                    407.335,
+                    400.78,
+                    407.57,
+                    492.55,
+                    404,
+                    406.625
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 301.1,
+                  "samples": [
+                    297.69,
+                    295.975,
+                    299.71,
+                    303.44,
+                    304.47,
+                    306.205,
+                    303.635,
+                    300.135,
+                    297.735,
+                    297.825,
+                    299.12,
+                    297.985,
+                    303.08,
+                    299.995,
+                    308.805
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            },
+            {
+              "id": "import",
+              "title": "Bundle import",
+              "description": "Script or module tag inserted until the library has evaluated, from the loopback server.",
+              "unit": "ms",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 24.7,
+                  "samples": [
+                    23.275,
+                    24.395,
+                    23.73,
+                    23.885,
+                    24.1,
+                    24.5,
+                    24.09,
+                    24.32,
+                    23.375,
+                    24.015,
+                    24.885,
+                    29.805,
+                    23.65,
+                    28.61,
+                    23.57
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 32,
+                  "samples": [
+                    32.035,
+                    31.71,
+                    29.69,
+                    29.855,
+                    29.28,
+                    31.17,
+                    29.325,
+                    30.155,
+                    29.95,
+                    36.725,
+                    37.63,
+                    36.94,
+                    31.25,
+                    29.895,
+                    34.505
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 32.1,
+                  "samples": [
+                    29.71,
+                    29.37,
+                    31.225,
+                    29.385,
+                    29.375,
+                    31.515,
+                    29.2,
+                    29.695,
+                    29.865,
+                    36.585,
+                    38.495,
+                    35.86,
+                    38.395,
+                    31.27,
+                    31.12
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            },
+            {
+              "id": "style-load",
+              "title": "Style load",
+              "description": "Map constructed until the style.load event: style JSON fetched and parsed, layers created.",
+              "unit": "ms",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 35.8,
+                  "samples": [
+                    37.27,
+                    34.935,
+                    36.555,
+                    33.055,
+                    37.28,
+                    37.255,
+                    35.325,
+                    36.42,
+                    36.465,
+                    36.705,
+                    34.985,
+                    36.555,
+                    34.965,
+                    35.48,
+                    34.455
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 37.1,
+                  "samples": [
+                    35.495,
+                    38.565,
+                    37.535,
+                    38.52,
+                    39.17,
+                    35.825,
+                    38.695,
+                    39.095,
+                    34.51,
+                    34.425,
+                    38.19,
+                    34.495,
+                    37.74,
+                    35.785,
+                    37.92
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 36.5,
+                  "samples": [
+                    37.835,
+                    31.78,
+                    37.34,
+                    33.64,
+                    39.345,
+                    36.775,
+                    40.54,
+                    37.19,
+                    38.72,
+                    32.195,
+                    36.265,
+                    36.875,
+                    34.595,
+                    37.58,
+                    36.54
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            },
+            {
+              "id": "first-tile",
+              "title": "First tile",
+              "description": "Map constructed until the first vector tile has been fetched and parsed by a worker.",
+              "unit": "ms",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 152.4,
+                  "samples": [
+                    151.485,
+                    153.105,
+                    156.235,
+                    147.835,
+                    151.75,
+                    153.5,
+                    152.96,
+                    149.395,
+                    152.23,
+                    154.37,
+                    146.295,
+                    161.085,
+                    150.97,
+                    153.665,
+                    151.415
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 339.6,
+                  "samples": [
+                    338.875,
+                    335.175,
+                    337.66,
+                    338.495,
+                    340.455,
+                    331.11,
+                    343.855,
+                    335.925,
+                    327.04,
+                    340.71,
+                    344.315,
+                    346.06,
+                    344.25,
+                    340.32,
+                    349.27
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 243.6,
+                  "samples": [
+                    239.99,
+                    240.08,
+                    242.32,
+                    244.22,
+                    239.465,
+                    241.525,
+                    247.105,
+                    242.7,
+                    242.105,
+                    243.99,
+                    243.64,
+                    249.675,
+                    246.91,
+                    249.015,
+                    241.975
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            },
+            {
+              "id": "load",
+              "title": "Load, default fade",
+              "description": "Map constructed until the load event with the default 300 ms fade. mapbox-gl 1.13 holds this event until its tile fade has finished; the MapLibre builds do not, so this mark is what each build reports, not the same amount of work.",
+              "unit": "ms",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 212.6,
+                  "samples": [
+                    211.62,
+                    210.83,
+                    210.94,
+                    208.25,
+                    210.21,
+                    212.755,
+                    217.86,
+                    211.695,
+                    212.385,
+                    215.59,
+                    208.25,
+                    217.705,
+                    214.6,
+                    214.815,
+                    212.1
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 411.4,
+                  "samples": [
+                    409.035,
+                    403.445,
+                    414.195,
+                    409.08,
+                    411.21,
+                    402.74,
+                    421.26,
+                    405.05,
+                    398.74,
+                    410.145,
+                    410.2,
+                    412.06,
+                    425.675,
+                    415.825,
+                    421.625
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 305.4,
+                  "samples": [
+                    299.515,
+                    299.82,
+                    302.72,
+                    305.125,
+                    301.915,
+                    303.54,
+                    308.67,
+                    303.72,
+                    299.965,
+                    306.965,
+                    303.98,
+                    316.54,
+                    310.57,
+                    311.785,
+                    305.835
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            },
+            {
+              "id": "first-idle",
+              "title": "First idle, default fade",
+              "description": "Map constructed until the first idle event after load with the default 300 ms fade. mapbox-gl 1.13 also holds idle until its label fade has finished; the MapLibre builds fire idle within a few milliseconds of load.",
+              "unit": "ms",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 658.3,
+                  "samples": [
+                    656.725,
+                    659.12,
+                    660.805,
+                    658.025,
+                    658.3,
+                    656.735,
+                    660.605,
+                    654.345,
+                    662.675,
+                    661.185,
+                    654.6,
+                    670.43,
+                    653.545,
+                    654.875,
+                    653.245
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 417.3,
+                  "samples": [
+                    414.72,
+                    408.92,
+                    419.94,
+                    414.605,
+                    416.995,
+                    408.41,
+                    427.625,
+                    410.875,
+                    403.895,
+                    416.235,
+                    416.51,
+                    418.005,
+                    432.645,
+                    422.245,
+                    428.55
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 311.8,
+                  "samples": [
+                    305.89,
+                    305.985,
+                    309.07,
+                    311.23,
+                    308.16,
+                    309.93,
+                    314.58,
+                    309.82,
+                    306.145,
+                    314.47,
+                    310.395,
+                    323.52,
+                    316.735,
+                    318.55,
+                    312.155
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            },
+            {
+              "id": "geojson-5k",
+              "title": "GeoJSON, 5,000 buildings",
+              "description": "A pre-parsed FeatureCollection of 5,000 Berlin building footprints added as a fill layer to the idle map, until the next idle.",
+              "unit": "ms",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 315.9,
+                  "samples": [
+                    314.675,
+                    327.385,
+                    313.715,
+                    320.13,
+                    312.025,
+                    312.105,
+                    320.765,
+                    311.67,
+                    312.135,
+                    315.935,
+                    320.18,
+                    317.1,
+                    315.355,
+                    312.985,
+                    312.895
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 381.1,
+                  "samples": [
+                    381.895,
+                    380.135,
+                    379.435,
+                    370.125,
+                    386.07,
+                    377.49,
+                    366.975,
+                    386.33,
+                    384.37,
+                    364.9,
+                    377.855,
+                    394.94,
+                    393.37,
+                    387.985,
+                    385.295
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 271.5,
+                  "samples": [
+                    273.055,
+                    273.585,
+                    275.705,
+                    278.83,
+                    277.375,
+                    274.45,
+                    264.875,
+                    273.49,
+                    273.245,
+                    271.575,
+                    275.44,
+                    241.49,
+                    270.525,
+                    274.94,
+                    274.495
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            }
+          ]
+        },
+        {
+          "id": "frame-time",
+          "title": "Frame time",
+          "deck": "One deterministic camera path over Berlin, traversed twice: cold, waiting for idle at each of the views so tiles are fetched and parsed on the way; then warm, moving the camera every frame with everything resident.",
+          "unit": "ms",
+          "lowerIsBetter": true,
+          "verdict": {
+            "winnerId": "maplibre-gl-5",
+            "headline": "MapLibre GL JS 5 painted a warm frame in 3.07 ms on average; Mapbox GL JS 1.13 took 6.50 ms (2.12x)",
+            "summary": "Per-pass mean frame time over the warm traversal is the sample."
+          },
+          "candidates": [
+            {
+              "id": "mapbox-gl-1-13",
+              "name": "Mapbox GL JS 1.13",
+              "version": "1.13.3",
+              "color": "#4264FB",
+              "homepage": "https://github.com/mapbox/mapbox-gl-js/tree/v1.13.3",
+              "statistics": {
+                "medianMs": 6.505,
+                "meanMs": 6.501,
+                "minMs": 6.108,
+                "maxMs": 6.682
+              },
+              "samplesMs": [
+                6.455,
+                6.682,
+                6.393,
+                6.624,
+                6.353,
+                6.6,
+                6.494,
+                6.655,
+                6.444,
+                6.108,
+                6.513,
+                6.471,
+                6.505,
+                6.606,
+                6.611
+              ],
+              "metrics": {
+                "cold-view-mean": {
+                  "value": 615.1,
+                  "unit": "ms",
+                  "label": "Cold pan, mean per view"
+                },
+                "cold-view-p99": {
+                  "value": 669.9,
+                  "unit": "ms",
+                  "label": "Cold pan, p99 view"
+                },
+                "warm-frame-mean": {
+                  "value": 6.5,
+                  "unit": "ms",
+                  "label": "Warm paint, mean per frame"
+                },
+                "warm-frame-median": {
+                  "value": 4.6,
+                  "unit": "ms",
+                  "label": "Warm paint, median frame"
+                },
+                "warm-frame-p99": {
+                  "value": 26.31,
+                  "unit": "ms",
+                  "label": "Warm paint, p99 frame"
+                },
+                "warm-tile-requests": {
+                  "value": 124.1,
+                  "unit": "requests",
+                  "label": "Tile requests during the measured warm traversal, mean per pass"
+                }
+              }
+            },
+            {
+              "id": "maplibre-gl-5",
+              "name": "MapLibre GL JS 5",
+              "version": "5.24.1",
+              "color": "#295DAA",
+              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
+              "statistics": {
+                "medianMs": 3.036,
+                "meanMs": 3.068,
+                "minMs": 2.855,
+                "maxMs": 3.284
+              },
+              "samplesMs": [
+                3.284,
+                3.074,
+                3.247,
+                2.973,
+                3.017,
+                3.19,
+                3.198,
+                3.075,
+                2.957,
+                3.13,
+                2.973,
+                3.036,
+                2.855,
+                3.012,
+                3.002
+              ],
+              "metrics": {
+                "cold-view-mean": {
+                  "value": 691,
+                  "unit": "ms",
+                  "label": "Cold pan, mean per view"
+                },
+                "cold-view-p99": {
+                  "value": 1600.5,
+                  "unit": "ms",
+                  "label": "Cold pan, p99 view"
+                },
+                "warm-frame-mean": {
+                  "value": 3.07,
+                  "unit": "ms",
+                  "label": "Warm paint, mean per frame"
+                },
+                "warm-frame-median": {
+                  "value": 2.41,
+                  "unit": "ms",
+                  "label": "Warm paint, median frame"
+                },
+                "warm-frame-p99": {
+                  "value": 10.78,
+                  "unit": "ms",
+                  "label": "Warm paint, p99 frame"
+                },
+                "warm-tile-requests": {
+                  "value": 23.9,
+                  "unit": "requests",
+                  "label": "Tile requests during the measured warm traversal, mean per pass"
+                }
+              }
+            },
+            {
+              "id": "maplibre-gl-6",
+              "name": "MapLibre GL JS 6",
+              "version": "6.22.0",
+              "color": "#3FB1CE",
+              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
+              "statistics": {
+                "medianMs": 3.403,
+                "meanMs": 3.375,
+                "minMs": 3.177,
+                "maxMs": 3.492
+              },
+              "samplesMs": [
+                3.446,
+                3.292,
+                3.406,
+                3.436,
+                3.471,
+                3.403,
+                3.461,
+                3.468,
+                3.366,
+                3.215,
+                3.177,
+                3.285,
+                3.492,
+                3.365,
+                3.34
+              ],
+              "metrics": {
+                "cold-view-mean": {
+                  "value": 575.4,
+                  "unit": "ms",
+                  "label": "Cold pan, mean per view"
+                },
+                "cold-view-p99": {
+                  "value": 1319.2,
+                  "unit": "ms",
+                  "label": "Cold pan, p99 view"
+                },
+                "warm-frame-mean": {
+                  "value": 3.37,
+                  "unit": "ms",
+                  "label": "Warm paint, mean per frame"
+                },
+                "warm-frame-median": {
+                  "value": 2.64,
+                  "unit": "ms",
+                  "label": "Warm paint, median frame"
+                },
+                "warm-frame-p99": {
+                  "value": 12.23,
+                  "unit": "ms",
+                  "label": "Warm paint, p99 frame"
+                },
+                "warm-tile-requests": {
+                  "value": 89,
+                  "unit": "requests",
+                  "label": "Tile requests during the measured warm traversal, mean per pass"
+                }
+              }
+            }
+          ],
+          "tests": [
+            {
+              "id": "cold-pan",
+              "title": "Cold pan, per view",
+              "description": "Mean time per view over the 60-view camera path, each view advanced only when the map reports idle, so fetch, parse, layout and paint are all inside it.",
+              "unit": "ms",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 615.1,
+                  "samples": [
+                    614.604,
+                    615.416,
+                    614.704,
+                    614.564,
+                    614.607,
+                    616.712,
+                    616.076,
+                    614.482,
+                    615.507,
+                    614.634,
+                    615.5,
+                    613.097,
+                    617.894,
+                    611.93,
+                    617.146
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 691,
+                  "samples": [
+                    664.26,
+                    690.45,
+                    697.381,
+                    702.802,
+                    687.385,
+                    697.802,
+                    694.151,
+                    698.222,
+                    685.698,
+                    685.014,
+                    699.418,
+                    688.91,
+                    703.88,
+                    682.04,
+                    687.908
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 575.4,
+                  "samples": [
+                    561.922,
+                    573.486,
+                    581.573,
+                    576.096,
+                    575.777,
+                    575.183,
+                    579.799,
+                    575.568,
+                    574.826,
+                    574.51,
+                    576.917,
+                    575.705,
+                    579.57,
+                    575.561,
+                    574.494
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            },
+            {
+              "id": "warm-paint",
+              "title": "Warm paint, per frame",
+              "description": "Mean time per frame over the 600-step camera path, the camera moved on every render event, vsync and the frame-rate limit off. Every tile the cold pan loaded is resident; tiles only needed at intermediate camera states are still requested and abandoned as the camera moves on, and those requests are counted beside the timings and included in the frame time.",
+              "unit": "ms",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 6.5,
+                  "samples": [
+                    6.455,
+                    6.682,
+                    6.393,
+                    6.624,
+                    6.353,
+                    6.6,
+                    6.494,
+                    6.655,
+                    6.444,
+                    6.108,
+                    6.513,
+                    6.471,
+                    6.505,
+                    6.606,
+                    6.611
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 3.07,
+                  "samples": [
+                    3.284,
+                    3.074,
+                    3.247,
+                    2.973,
+                    3.017,
+                    3.19,
+                    3.198,
+                    3.075,
+                    2.957,
+                    3.13,
+                    2.973,
+                    3.036,
+                    2.855,
+                    3.012,
+                    3.002
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 3.37,
+                  "samples": [
+                    3.446,
+                    3.292,
+                    3.406,
+                    3.436,
+                    3.471,
+                    3.403,
+                    3.461,
+                    3.468,
+                    3.366,
+                    3.215,
+                    3.177,
+                    3.285,
+                    3.492,
+                    3.365,
+                    3.34
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            }
+          ]
+        },
+        {
+          "id": "memory",
+          "title": "Memory",
+          "deck": "Private bytes of the renderer and GPU processes, fresh browser process per sample, minus a blank-page baseline.",
+          "unit": "MB",
+          "lowerIsBetter": true,
+          "verdict": {
+            "winnerId": "maplibre-gl-5",
+            "headline": "MapLibre GL JS 5 held 903 MB over baseline after the camera path; Mapbox GL JS 1.13 held 1226 MB (1.36x)",
+            "summary": "Renderer plus GPU process memory over a blank-page baseline after the camera path, one fresh browser process per sample."
+          },
+          "candidates": [
+            {
+              "id": "mapbox-gl-1-13",
+              "name": "Mapbox GL JS 1.13",
+              "version": "1.13.3",
+              "color": "#4264FB",
+              "homepage": "https://github.com/mapbox/mapbox-gl-js/tree/v1.13.3",
+              "statistics": {
+                "medianMs": 1231.21,
+                "meanMs": 1226.105,
+                "minMs": 1112.87,
+                "maxMs": 1316.62
+              },
+              "samplesMs": [
+                1252.95,
+                1279.6,
+                1316.62,
+                1261.02,
+                1220.21,
+                1190.47,
+                1112.87,
+                1116.29,
+                1224.22,
+                1142.32,
+                1291.47,
+                1231.21,
+                1225.25,
+                1265.97,
+                1261.1
+              ],
+              "metrics": {
+                "after-idle-mean": {
+                  "value": 283.5,
+                  "unit": "MB",
+                  "label": "Renderer + GPU process over baseline after first idle, mean"
+                },
+                "after-path-mean": {
+                  "value": 1226.1,
+                  "unit": "MB",
+                  "label": "Renderer + GPU process over baseline after the camera path, mean"
+                },
+                "renderer-after-path": {
+                  "value": 693.6,
+                  "unit": "MB",
+                  "label": "Renderer process over baseline after the camera path"
+                },
+                "gpu-after-path": {
+                  "value": 532.5,
+                  "unit": "MB",
+                  "label": "GPU process over baseline after the camera path"
+                },
+                "js-heap-after-idle": {
+                  "value": 12.1,
+                  "unit": "MB",
+                  "label": "JS heap (main thread only; tile data lives in workers) after first idle"
+                },
+                "js-heap-after-path": {
+                  "value": 12.1,
+                  "unit": "MB",
+                  "label": "JS heap (main thread only; tile data lives in workers) after the camera path"
+                },
+                "memory-samples": {
+                  "value": 15,
+                  "unit": "samples",
+                  "label": "Memory samples measured"
+                },
+                "browser-relaunches": {
+                  "value": 0,
+                  "unit": "relaunches",
+                  "label": "Fresh browsers that died and were relaunched during memory sampling"
+                }
+              }
+            },
+            {
+              "id": "maplibre-gl-5",
+              "name": "MapLibre GL JS 5",
+              "version": "5.24.1",
+              "color": "#295DAA",
+              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
+              "statistics": {
+                "medianMs": 881.55,
+                "meanMs": 903.47,
+                "minMs": 798.43,
+                "maxMs": 1119.08
+              },
+              "samplesMs": [
+                902.93,
+                862.44,
+                902.17,
+                911.83,
+                881.55,
+                870.01,
+                1119.08,
+                798.43,
+                940.8,
+                872.45,
+                843.84,
+                866.06,
+                877.32,
+                920.09,
+                983.05
+              ],
+              "metrics": {
+                "after-idle-mean": {
+                  "value": 150.1,
+                  "unit": "MB",
+                  "label": "Renderer + GPU process over baseline after first idle, mean"
+                },
+                "after-path-mean": {
+                  "value": 903.5,
+                  "unit": "MB",
+                  "label": "Renderer + GPU process over baseline after the camera path, mean"
+                },
+                "renderer-after-path": {
+                  "value": 359.5,
+                  "unit": "MB",
+                  "label": "Renderer process over baseline after the camera path"
+                },
+                "gpu-after-path": {
+                  "value": 544,
+                  "unit": "MB",
+                  "label": "GPU process over baseline after the camera path"
+                },
+                "js-heap-after-idle": {
+                  "value": 10.1,
+                  "unit": "MB",
+                  "label": "JS heap (main thread only; tile data lives in workers) after first idle"
+                },
+                "js-heap-after-path": {
+                  "value": 10.1,
+                  "unit": "MB",
+                  "label": "JS heap (main thread only; tile data lives in workers) after the camera path"
+                },
+                "memory-samples": {
+                  "value": 15,
+                  "unit": "samples",
+                  "label": "Memory samples measured"
+                },
+                "browser-relaunches": {
+                  "value": 0,
+                  "unit": "relaunches",
+                  "label": "Fresh browsers that died and were relaunched during memory sampling"
+                }
+              }
+            },
+            {
+              "id": "maplibre-gl-6",
+              "name": "MapLibre GL JS 6",
+              "version": "6.22.0",
+              "color": "#3FB1CE",
+              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
+              "statistics": {
+                "medianMs": 949.21,
+                "meanMs": 953.377,
+                "minMs": 910.04,
+                "maxMs": 1050.89
+              },
+              "samplesMs": [
+                914,
+                953.76,
+                949.21,
+                989.47,
+                950.48,
+                1050.89,
+                979.98,
+                932.76,
+                1003.38,
+                978.61,
+                910.04,
+                939.43,
+                913.81,
+                913.46,
+                921.37
+              ],
+              "metrics": {
+                "after-idle-mean": {
+                  "value": 141.6,
+                  "unit": "MB",
+                  "label": "Renderer + GPU process over baseline after first idle, mean"
+                },
+                "after-path-mean": {
+                  "value": 953.4,
+                  "unit": "MB",
+                  "label": "Renderer + GPU process over baseline after the camera path, mean"
+                },
+                "renderer-after-path": {
+                  "value": 518.5,
+                  "unit": "MB",
+                  "label": "Renderer process over baseline after the camera path"
+                },
+                "gpu-after-path": {
+                  "value": 434.8,
+                  "unit": "MB",
+                  "label": "GPU process over baseline after the camera path"
+                },
+                "js-heap-after-idle": {
+                  "value": 10.1,
+                  "unit": "MB",
+                  "label": "JS heap (main thread only; tile data lives in workers) after first idle"
+                },
+                "js-heap-after-path": {
+                  "value": 10.1,
+                  "unit": "MB",
+                  "label": "JS heap (main thread only; tile data lives in workers) after the camera path"
+                },
+                "memory-samples": {
+                  "value": 15,
+                  "unit": "samples",
+                  "label": "Memory samples measured"
+                },
+                "browser-relaunches": {
+                  "value": 0,
+                  "unit": "relaunches",
+                  "label": "Fresh browsers that died and were relaunched during memory sampling"
+                }
+              }
+            }
+          ],
+          "tests": [
+            {
+              "id": "memory-after-idle",
+              "title": "After first idle",
+              "description": "Renderer and GPU process memory over a blank page, once the initial view has settled.",
+              "unit": "MB",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 283.5,
+                  "samples": [
+                    319.56,
+                    288.83,
+                    280.78,
+                    286.92,
+                    267.1,
+                    272.97,
+                    266.3,
+                    297.49,
+                    306.7,
+                    273.4,
+                    281.98,
+                    266.31,
+                    282.28,
+                    302.79,
+                    259.3
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 150.1,
+                  "samples": [
+                    146.1,
+                    152.27,
+                    157.55,
+                    147.42,
+                    142.04,
+                    140.58,
+                    149.92,
+                    159.01,
+                    152.69,
+                    149.98,
+                    149.27,
+                    149.84,
+                    146.3,
+                    146.85,
+                    160.94
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 141.6,
+                  "samples": [
+                    143.05,
+                    143.16,
+                    144.13,
+                    137.98,
+                    141.95,
+                    136.65,
+                    140.83,
+                    142.69,
+                    140.49,
+                    144.9,
+                    141.5,
+                    143.21,
+                    145.26,
+                    139.17,
+                    139.34
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            },
+            {
+              "id": "memory-after-path",
+              "title": "After the camera path",
+              "description": "Renderer and GPU process memory over a blank page after the 60-view cold pan, with each library's default tile cache.",
+              "unit": "MB",
+              "lowerIsBetter": true,
+              "results": [
+                {
+                  "candidateId": "mapbox-gl-1-13",
+                  "value": 1226.1,
+                  "samples": [
+                    1252.95,
+                    1279.6,
+                    1316.62,
+                    1261.02,
+                    1220.21,
+                    1190.47,
+                    1112.87,
+                    1116.29,
+                    1224.22,
+                    1142.32,
+                    1291.47,
+                    1231.21,
+                    1225.25,
+                    1265.97,
+                    1261.1
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-5",
+                  "value": 903.5,
+                  "samples": [
+                    902.93,
+                    862.44,
+                    902.17,
+                    911.83,
+                    881.55,
+                    870.01,
+                    1119.08,
+                    798.43,
+                    940.8,
+                    872.45,
+                    843.84,
+                    866.06,
+                    877.32,
+                    920.09,
+                    983.05
+                  ]
+                },
+                {
+                  "candidateId": "maplibre-gl-6",
+                  "value": 953.4,
+                  "samples": [
+                    914,
+                    953.76,
+                    949.21,
+                    989.47,
+                    950.48,
+                    1050.89,
+                    979.98,
+                    932.76,
+                    1003.38,
+                    978.61,
+                    910.04,
+                    939.43,
+                    913.81,
+                    913.46,
+                    921.37
+                  ]
+                }
+              ],
+              "statistic": "mean"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "2026-12-12-radeon-680m-win11",
       "label": "Radeon 680M / Windows 11, 2026-12-12",
       "fleet": true,
@@ -6307,1577 +7878,6 @@
                     1203.1,
                     966.94,
                     994.43
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "2026-11-20-radeon-680m-win11",
-      "label": "Radeon 680M / Windows 11, 2026-11-20",
-      "fleet": true,
-      "environment": {
-        "machine": "BOSGAME EffiZen ARB19B mini PC",
-        "chip": "AMD Ryzen 7 6800H with Radeon Graphics",
-        "cores": "8 cores / 16 threads",
-        "memory": "24 GB at 4800 MT/s",
-        "os": "Microsoft Windows 11 Pro 26H2 (build 26300)",
-        "arch": "x64",
-        "runtime": "Playwright 1.64.1 Chromium 156.0.8078.4 headless shell; Bun 1.4.4 harness and loopback static server",
-        "gpu": "AMD Radeon 680M, integrated in the Ryzen 7 6800H, driver 32.0.21030.2001 (2025-09-24)",
-        "browser": "Chromium 156.0.8078.4, ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11); flags --use-angle=d3d11 --use-gl=angle --ignore-gpu-blocklist --disable-gpu-vsync --disable-frame-rate-limit --disable-background-timer-throttling --disable-renderer-backgrounding",
-        "display": "1280x800 at 1x, offscreen; 1920x1080 at 59 Hz attached"
-      },
-      "protocol": {
-        "warmups": 2,
-        "runs": 15,
-        "processModel": "One Chromium process for startup and frame time, fresh browser context per pass, candidates interleaved and rotated each pass; 15 memory samples with a fresh browser process each; every request outside loopback fails at the resolver and any attempt invalidates the run",
-        "cacheState": "Fresh context per pass, no HTTP cache; timing passes run with maxTileCacheSize 10000 so the warm traversal is warm, memory samples with each library's default tile cache; tiles served gzip from one MBTiles by the harness",
-        "output": "The map's own events timed with performance.now() under cross-origin isolation; Playwright screenshots and queryRenderedFeatures for the parity gate; process memory from the OS"
-      },
-      "publishedAt": "2026-11-20",
-      "sections": [
-        {
-          "id": "startup",
-          "title": "Startup timeline",
-          "deck": "From script tag to a drawn map of Berlin Mitte at z11, read from the events every build fires: bundle import, style load, first tile, load, first idle. The headline mark is load with fades off, because the builds disagree about whether a fade counts. Plus 5,000 GeoJSON polygons added to the settled map.",
-          "unit": "ms",
-          "lowerIsBetter": true,
-          "verdict": {
-            "winnerId": "mapbox-gl-1-13",
-            "headline": "Mapbox GL JS 1.13 drew the first complete frame in 213 ms on average; MapLibre GL JS 5 took 390 ms (1.83x)",
-            "summary": "Time from map construction to the load event with fades off, one sample per measured pass, fresh browser context every pass."
-          },
-          "candidates": [
-            {
-              "id": "mapbox-gl-1-13",
-              "name": "Mapbox GL JS 1.13",
-              "version": "1.13.3",
-              "color": "#4264FB",
-              "homepage": "https://github.com/mapbox/mapbox-gl-js/tree/v1.13.3",
-              "statistics": {
-                "medianMs": 214.755,
-                "meanMs": 212.967,
-                "minMs": 203.23,
-                "maxMs": 223.02
-              },
-              "samplesMs": [
-                205.945,
-                206.94,
-                203.23,
-                222.475,
-                219.07,
-                205.32,
-                208.155,
-                223.02,
-                220.285,
-                222.02,
-                216.535,
-                218.235,
-                203.92,
-                214.755,
-                204.605
-              ],
-              "metrics": {
-                "import-mean": {
-                  "value": 26.3,
-                  "unit": "ms",
-                  "label": "Bundle import mean"
-                },
-                "style-load-mean": {
-                  "value": 35.2,
-                  "unit": "ms",
-                  "label": "Style load mean"
-                },
-                "first-tile-mean": {
-                  "value": 156.7,
-                  "unit": "ms",
-                  "label": "First tile mean"
-                },
-                "load-mean": {
-                  "value": 214.1,
-                  "unit": "ms",
-                  "label": "Load, default fade mean"
-                },
-                "first-idle-mean": {
-                  "value": 658.5,
-                  "unit": "ms",
-                  "label": "First idle, default fade mean"
-                },
-                "load-no-fade-mean": {
-                  "value": 213,
-                  "unit": "ms",
-                  "label": "Load with fades off, mean"
-                },
-                "first-idle-no-fade-mean": {
-                  "value": 218,
-                  "unit": "ms",
-                  "label": "First idle with fades off, mean"
-                },
-                "geojson-5k-mean": {
-                  "value": 394.2,
-                  "unit": "ms",
-                  "label": "5,000 building polygons added until idle, mean"
-                },
-                "bundle-raw": {
-                  "value": 767202,
-                  "unit": "B",
-                  "label": "JavaScript served, uncompressed"
-                },
-                "bundle-gzip": {
-                  "value": 196495,
-                  "unit": "B",
-                  "label": "JavaScript served, gzip -9"
-                },
-                "bundle-brotli": {
-                  "value": 162298,
-                  "unit": "B",
-                  "label": "JavaScript served, brotli 11"
-                },
-                "tile-requests": {
-                  "value": 409,
-                  "unit": "requests",
-                  "label": "Tile requests per pass"
-                },
-                "workers": {
-                  "value": 6,
-                  "unit": "workers",
-                  "label": "Web Workers the library started by default"
-                }
-              }
-            },
-            {
-              "id": "maplibre-gl-5",
-              "name": "MapLibre GL JS 5",
-              "version": "5.24.1",
-              "color": "#295DAA",
-              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
-              "statistics": {
-                "medianMs": 386.14,
-                "meanMs": 390.004,
-                "minMs": 378.41,
-                "maxMs": 428.305
-              },
-              "samplesMs": [
-                399.4,
-                379,
-                401.55,
-                379.925,
-                378.41,
-                383.6,
-                428.305,
-                393.78,
-                385.715,
-                392.665,
-                386.14,
-                383.93,
-                388.385,
-                382.89,
-                386.37
-              ],
-              "metrics": {
-                "import-mean": {
-                  "value": 66.3,
-                  "unit": "ms",
-                  "label": "Bundle import mean"
-                },
-                "style-load-mean": {
-                  "value": 36.4,
-                  "unit": "ms",
-                  "label": "Style load mean"
-                },
-                "first-tile-mean": {
-                  "value": 298.3,
-                  "unit": "ms",
-                  "label": "First tile mean"
-                },
-                "load-mean": {
-                  "value": 385.6,
-                  "unit": "ms",
-                  "label": "Load, default fade mean"
-                },
-                "first-idle-mean": {
-                  "value": 393.5,
-                  "unit": "ms",
-                  "label": "First idle, default fade mean"
-                },
-                "load-no-fade-mean": {
-                  "value": 390,
-                  "unit": "ms",
-                  "label": "Load with fades off, mean"
-                },
-                "first-idle-no-fade-mean": {
-                  "value": 397.3,
-                  "unit": "ms",
-                  "label": "First idle with fades off, mean"
-                },
-                "geojson-5k-mean": {
-                  "value": 380.2,
-                  "unit": "ms",
-                  "label": "5,000 building polygons added until idle, mean"
-                },
-                "bundle-raw": {
-                  "value": 1058059,
-                  "unit": "B",
-                  "label": "JavaScript served, uncompressed"
-                },
-                "bundle-gzip": {
-                  "value": 276741,
-                  "unit": "B",
-                  "label": "JavaScript served, gzip -9"
-                },
-                "bundle-brotli": {
-                  "value": 224878,
-                  "unit": "B",
-                  "label": "JavaScript served, brotli 11"
-                },
-                "tile-requests": {
-                  "value": 214,
-                  "unit": "requests",
-                  "label": "Tile requests per pass"
-                },
-                "workers": {
-                  "value": 1,
-                  "unit": "workers",
-                  "label": "Web Workers the library started by default"
-                }
-              }
-            },
-            {
-              "id": "maplibre-gl-6",
-              "name": "MapLibre GL JS 6",
-              "version": "6.18.0",
-              "color": "#3FB1CE",
-              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
-              "statistics": {
-                "medianMs": 316.345,
-                "meanMs": 320.761,
-                "minMs": 304.205,
-                "maxMs": 364.1
-              },
-              "samplesMs": [
-                305.63,
-                311.34,
-                316.835,
-                364.1,
-                304.205,
-                312.505,
-                311.425,
-                313.93,
-                314.07,
-                342.52,
-                319.965,
-                341.425,
-                319.81,
-                317.315,
-                316.345
-              ],
-              "metrics": {
-                "import-mean": {
-                  "value": 42,
-                  "unit": "ms",
-                  "label": "Bundle import mean"
-                },
-                "style-load-mean": {
-                  "value": 42.1,
-                  "unit": "ms",
-                  "label": "Style load mean"
-                },
-                "first-tile-mean": {
-                  "value": 260.6,
-                  "unit": "ms",
-                  "label": "First tile mean"
-                },
-                "load-mean": {
-                  "value": 321.4,
-                  "unit": "ms",
-                  "label": "Load, default fade mean"
-                },
-                "first-idle-mean": {
-                  "value": 328.2,
-                  "unit": "ms",
-                  "label": "First idle, default fade mean"
-                },
-                "load-no-fade-mean": {
-                  "value": 320.8,
-                  "unit": "ms",
-                  "label": "Load with fades off, mean"
-                },
-                "first-idle-no-fade-mean": {
-                  "value": 327.6,
-                  "unit": "ms",
-                  "label": "First idle with fades off, mean"
-                },
-                "geojson-5k-mean": {
-                  "value": 273,
-                  "unit": "ms",
-                  "label": "5,000 building polygons added until idle, mean"
-                },
-                "bundle-raw": {
-                  "value": 1628461,
-                  "unit": "B",
-                  "label": "JavaScript served, uncompressed"
-                },
-                "bundle-gzip": {
-                  "value": 444991,
-                  "unit": "B",
-                  "label": "JavaScript served, gzip -9"
-                },
-                "bundle-brotli": {
-                  "value": 364846,
-                  "unit": "B",
-                  "label": "JavaScript served, brotli 11"
-                },
-                "tile-requests": {
-                  "value": 432,
-                  "unit": "requests",
-                  "label": "Tile requests per pass"
-                },
-                "workers": {
-                  "value": 1,
-                  "unit": "workers",
-                  "label": "Web Workers the library started by default"
-                }
-              }
-            }
-          ],
-          "tests": [
-            {
-              "id": "load-no-fade",
-              "title": "Load, fades off",
-              "description": "Map constructed until the load event with fadeDuration 0: style, every tile in the view fetched and parsed, everything drawn once. The one startup mark that means the same amount of work in all three builds.",
-              "unit": "ms",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 213,
-                  "samples": [
-                    205.945,
-                    206.94,
-                    203.23,
-                    222.475,
-                    219.07,
-                    205.32,
-                    208.155,
-                    223.02,
-                    220.285,
-                    222.02,
-                    216.535,
-                    218.235,
-                    203.92,
-                    214.755,
-                    204.605
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 390,
-                  "samples": [
-                    399.4,
-                    379,
-                    401.55,
-                    379.925,
-                    378.41,
-                    383.6,
-                    428.305,
-                    393.78,
-                    385.715,
-                    392.665,
-                    386.14,
-                    383.93,
-                    388.385,
-                    382.89,
-                    386.37
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 320.8,
-                  "samples": [
-                    305.63,
-                    311.34,
-                    316.835,
-                    364.1,
-                    304.205,
-                    312.505,
-                    311.425,
-                    313.93,
-                    314.07,
-                    342.52,
-                    319.965,
-                    341.425,
-                    319.81,
-                    317.315,
-                    316.345
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            },
-            {
-              "id": "import",
-              "title": "Bundle import",
-              "description": "Script or module tag inserted until the library has evaluated, from the loopback server.",
-              "unit": "ms",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 26.3,
-                  "samples": [
-                    25.37,
-                    25.35,
-                    25.22,
-                    23.42,
-                    24.565,
-                    24.945,
-                    24.855,
-                    31.795,
-                    24.475,
-                    28.685,
-                    24.86,
-                    26.62,
-                    29.235,
-                    26.47,
-                    29.22
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 66.3,
-                  "samples": [
-                    30.365,
-                    31.495,
-                    30.85,
-                    31.7,
-                    30.84,
-                    32.055,
-                    30.955,
-                    529.545,
-                    31.76,
-                    38.535,
-                    31.065,
-                    37.87,
-                    37.62,
-                    31.92,
-                    37.21
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 42,
-                  "samples": [
-                    30.67,
-                    31.27,
-                    31.61,
-                    31.245,
-                    30.61,
-                    31.04,
-                    31.32,
-                    182.15,
-                    31.345,
-                    30.53,
-                    30.475,
-                    38.715,
-                    31.405,
-                    31.46,
-                    35.995
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            },
-            {
-              "id": "style-load",
-              "title": "Style load",
-              "description": "Map constructed until the style.load event: style JSON fetched and parsed, layers created.",
-              "unit": "ms",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 35.2,
-                  "samples": [
-                    35.64,
-                    33.46,
-                    33.625,
-                    34.445,
-                    35.87,
-                    35.65,
-                    34.45,
-                    36.85,
-                    34.14,
-                    36.21,
-                    34.01,
-                    35.825,
-                    36.12,
-                    37.955,
-                    34.465
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 36.4,
-                  "samples": [
-                    34.715,
-                    37.57,
-                    37.7,
-                    31.14,
-                    36.345,
-                    38.73,
-                    36.535,
-                    34.43,
-                    34.46,
-                    36.24,
-                    39.61,
-                    36.155,
-                    35.185,
-                    38.905,
-                    37.915
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 42.1,
-                  "samples": [
-                    37.36,
-                    35.455,
-                    36.495,
-                    33.545,
-                    36.755,
-                    35.105,
-                    34.445,
-                    134.295,
-                    34.345,
-                    34.73,
-                    36.135,
-                    33.395,
-                    36.935,
-                    37.835,
-                    34.045
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            },
-            {
-              "id": "first-tile",
-              "title": "First tile",
-              "description": "Map constructed until the first vector tile has been fetched and parsed by a worker.",
-              "unit": "ms",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 156.7,
-                  "samples": [
-                    160.27,
-                    150.44,
-                    154.195,
-                    151.98,
-                    154.975,
-                    155.86,
-                    152.11,
-                    170.39,
-                    156.785,
-                    151.87,
-                    156.16,
-                    156.535,
-                    166.495,
-                    160.725,
-                    152.02
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 298.3,
-                  "samples": [
-                    281.56,
-                    301.85,
-                    299.135,
-                    284.79,
-                    297.515,
-                    300.69,
-                    291.81,
-                    298.775,
-                    289.425,
-                    324.175,
-                    299.995,
-                    299.925,
-                    295.94,
-                    304.045,
-                    304.69
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 260.6,
-                  "samples": [
-                    249.335,
-                    251.615,
-                    252.26,
-                    246.105,
-                    249.925,
-                    247.95,
-                    251.415,
-                    362.89,
-                    246.76,
-                    252.455,
-                    257.91,
-                    252.065,
-                    265.545,
-                    264.65,
-                    258.23
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            },
-            {
-              "id": "load",
-              "title": "Load, default fade",
-              "description": "Map constructed until the load event with the default 300 ms fade. mapbox-gl 1.13 holds this event until its tile fade has finished; the MapLibre builds do not, so this mark is what each build reports, not the same amount of work.",
-              "unit": "ms",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 214.1,
-                  "samples": [
-                    214.52,
-                    205.94,
-                    212.62,
-                    208.285,
-                    207.685,
-                    211.95,
-                    208.895,
-                    227.41,
-                    209.09,
-                    213.635,
-                    215.76,
-                    215.925,
-                    223.28,
-                    222.83,
-                    213.665
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 385.6,
-                  "samples": [
-                    371.08,
-                    383.66,
-                    380.995,
-                    364.945,
-                    380.08,
-                    382.725,
-                    379.905,
-                    393.66,
-                    375.295,
-                    413.57,
-                    389.44,
-                    390.905,
-                    390.575,
-                    391.885,
-                    395.505
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 321.4,
-                  "samples": [
-                    309.99,
-                    310.185,
-                    312.215,
-                    305.995,
-                    311.81,
-                    309.64,
-                    311.635,
-                    425.55,
-                    305.255,
-                    308.325,
-                    320.82,
-                    312.275,
-                    328.93,
-                    328.565,
-                    320.16
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            },
-            {
-              "id": "first-idle",
-              "title": "First idle, default fade",
-              "description": "Map constructed until the first idle event after load with the default 300 ms fade. mapbox-gl 1.13 also holds idle until its label fade has finished; the MapLibre builds fire idle within a few milliseconds of load.",
-              "unit": "ms",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 658.5,
-                  "samples": [
-                    660.565,
-                    653.085,
-                    653.965,
-                    655.515,
-                    657.82,
-                    656.84,
-                    654.615,
-                    668.635,
-                    658.265,
-                    660.795,
-                    654.24,
-                    655.935,
-                    662.71,
-                    670.025,
-                    654.325
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 393.5,
-                  "samples": [
-                    377.655,
-                    393.03,
-                    390.645,
-                    374.505,
-                    389.27,
-                    391.065,
-                    386.175,
-                    400.71,
-                    381.835,
-                    420.57,
-                    398.515,
-                    399.75,
-                    397.605,
-                    399.555,
-                    401.745
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 328.2,
-                  "samples": [
-                    316.025,
-                    316.215,
-                    318.545,
-                    312.85,
-                    320.55,
-                    316.2,
-                    318.595,
-                    432.395,
-                    312.26,
-                    314.855,
-                    327.19,
-                    319.205,
-                    335.71,
-                    335.975,
-                    326.845
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            },
-            {
-              "id": "geojson-5k",
-              "title": "GeoJSON, 5,000 buildings",
-              "description": "A pre-parsed FeatureCollection of 5,000 Berlin building footprints added as a fill layer to the idle map, until the next idle.",
-              "unit": "ms",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 394.2,
-                  "samples": [
-                    381.925,
-                    387.53,
-                    390.065,
-                    418.845,
-                    381.81,
-                    390.56,
-                    396.765,
-                    354.57,
-                    364.36,
-                    398.37,
-                    431.085,
-                    423.48,
-                    392.675,
-                    382.715,
-                    418.755
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 380.2,
-                  "samples": [
-                    368.83,
-                    364.705,
-                    370.38,
-                    365.44,
-                    366.955,
-                    369,
-                    374.635,
-                    388.02,
-                    370.99,
-                    387.685,
-                    393.09,
-                    392.605,
-                    393.01,
-                    405.505,
-                    392.325
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 273,
-                  "samples": [
-                    277.62,
-                    275.205,
-                    278.22,
-                    277.945,
-                    264.055,
-                    275.32,
-                    264.38,
-                    270.135,
-                    276.095,
-                    272.575,
-                    270.22,
-                    277.815,
-                    263.8,
-                    274.25,
-                    276.92
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            }
-          ]
-        },
-        {
-          "id": "frame-time",
-          "title": "Frame time",
-          "deck": "One deterministic camera path over Berlin, traversed twice: cold, waiting for idle at each of the views so tiles are fetched and parsed on the way; then warm, moving the camera every frame with everything resident.",
-          "unit": "ms",
-          "lowerIsBetter": true,
-          "verdict": {
-            "winnerId": "maplibre-gl-6",
-            "headline": "MapLibre GL JS 6 painted a warm frame in 2.87 ms on average; Mapbox GL JS 1.13 took 6.50 ms (2.27x)",
-            "summary": "Per-pass mean frame time over the warm traversal is the sample."
-          },
-          "candidates": [
-            {
-              "id": "mapbox-gl-1-13",
-              "name": "Mapbox GL JS 1.13",
-              "version": "1.13.3",
-              "color": "#4264FB",
-              "homepage": "https://github.com/mapbox/mapbox-gl-js/tree/v1.13.3",
-              "statistics": {
-                "medianMs": 6.416,
-                "meanMs": 6.501,
-                "minMs": 6.135,
-                "maxMs": 7.952
-              },
-              "samplesMs": [
-                6.556,
-                6.547,
-                6.504,
-                6.135,
-                6.168,
-                6.552,
-                6.583,
-                7.952,
-                6.279,
-                6.247,
-                6.404,
-                6.261,
-                6.416,
-                6.295,
-                6.613
-              ],
-              "metrics": {
-                "cold-view-mean": {
-                  "value": 629.1,
-                  "unit": "ms",
-                  "label": "Cold pan, mean per view"
-                },
-                "cold-view-p99": {
-                  "value": 841.6,
-                  "unit": "ms",
-                  "label": "Cold pan, p99 view"
-                },
-                "warm-frame-mean": {
-                  "value": 6.5,
-                  "unit": "ms",
-                  "label": "Warm paint, mean per frame"
-                },
-                "warm-frame-median": {
-                  "value": 4.93,
-                  "unit": "ms",
-                  "label": "Warm paint, median frame"
-                },
-                "warm-frame-p99": {
-                  "value": 24.92,
-                  "unit": "ms",
-                  "label": "Warm paint, p99 frame"
-                },
-                "warm-tile-requests": {
-                  "value": 122,
-                  "unit": "requests",
-                  "label": "Tile requests during the measured warm traversal, mean per pass"
-                }
-              }
-            },
-            {
-              "id": "maplibre-gl-5",
-              "name": "MapLibre GL JS 5",
-              "version": "5.24.1",
-              "color": "#295DAA",
-              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
-              "statistics": {
-                "medianMs": 2.903,
-                "meanMs": 2.935,
-                "minMs": 2.857,
-                "maxMs": 3.233
-              },
-              "samplesMs": [
-                2.944,
-                2.857,
-                2.883,
-                2.908,
-                2.903,
-                2.899,
-                2.913,
-                3.233,
-                3.012,
-                2.903,
-                2.883,
-                2.886,
-                2.9,
-                3.02,
-                2.879
-              ],
-              "metrics": {
-                "cold-view-mean": {
-                  "value": 681.9,
-                  "unit": "ms",
-                  "label": "Cold pan, mean per view"
-                },
-                "cold-view-p99": {
-                  "value": 1582.8,
-                  "unit": "ms",
-                  "label": "Cold pan, p99 view"
-                },
-                "warm-frame-mean": {
-                  "value": 2.93,
-                  "unit": "ms",
-                  "label": "Warm paint, mean per frame"
-                },
-                "warm-frame-median": {
-                  "value": 2.35,
-                  "unit": "ms",
-                  "label": "Warm paint, median frame"
-                },
-                "warm-frame-p99": {
-                  "value": 9.95,
-                  "unit": "ms",
-                  "label": "Warm paint, p99 frame"
-                },
-                "warm-tile-requests": {
-                  "value": 21.7,
-                  "unit": "requests",
-                  "label": "Tile requests during the measured warm traversal, mean per pass"
-                }
-              }
-            },
-            {
-              "id": "maplibre-gl-6",
-              "name": "MapLibre GL JS 6",
-              "version": "6.18.0",
-              "color": "#3FB1CE",
-              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
-              "statistics": {
-                "medianMs": 2.843,
-                "meanMs": 2.87,
-                "minMs": 2.763,
-                "maxMs": 3.049
-              },
-              "samplesMs": [
-                2.843,
-                2.892,
-                3.049,
-                2.901,
-                2.845,
-                2.825,
-                2.783,
-                2.767,
-                2.824,
-                2.963,
-                2.763,
-                3.001,
-                2.806,
-                2.814,
-                2.975
-              ],
-              "metrics": {
-                "cold-view-mean": {
-                  "value": 583.7,
-                  "unit": "ms",
-                  "label": "Cold pan, mean per view"
-                },
-                "cold-view-p99": {
-                  "value": 1327.3,
-                  "unit": "ms",
-                  "label": "Cold pan, p99 view"
-                },
-                "warm-frame-mean": {
-                  "value": 2.87,
-                  "unit": "ms",
-                  "label": "Warm paint, mean per frame"
-                },
-                "warm-frame-median": {
-                  "value": 2.27,
-                  "unit": "ms",
-                  "label": "Warm paint, median frame"
-                },
-                "warm-frame-p99": {
-                  "value": 10.65,
-                  "unit": "ms",
-                  "label": "Warm paint, p99 frame"
-                },
-                "warm-tile-requests": {
-                  "value": 82.7,
-                  "unit": "requests",
-                  "label": "Tile requests during the measured warm traversal, mean per pass"
-                }
-              }
-            }
-          ],
-          "tests": [
-            {
-              "id": "cold-pan",
-              "title": "Cold pan, per view",
-              "description": "Mean time per view over the 60-view camera path, each view advanced only when the map reports idle, so fetch, parse, layout and paint are all inside it.",
-              "unit": "ms",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 629.1,
-                  "samples": [
-                    640.655,
-                    631.848,
-                    624.157,
-                    641.162,
-                    623.916,
-                    627.885,
-                    643.29,
-                    621.167,
-                    623.778,
-                    624.473,
-                    625.531,
-                    627.895,
-                    627.114,
-                    626.319,
-                    627.348
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 681.9,
-                  "samples": [
-                    661.173,
-                    695.194,
-                    680.931,
-                    688.202,
-                    683.869,
-                    682.718,
-                    682.653,
-                    678.971,
-                    683.803,
-                    676.659,
-                    676.793,
-                    688.01,
-                    687.603,
-                    681.593,
-                    680.002
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 583.7,
-                  "samples": [
-                    565.33,
-                    594.8,
-                    587.645,
-                    586.508,
-                    580.744,
-                    582.99,
-                    580.642,
-                    592.686,
-                    583.055,
-                    579.818,
-                    584.804,
-                    580.322,
-                    585.488,
-                    587.97,
-                    582.86
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            },
-            {
-              "id": "warm-paint",
-              "title": "Warm paint, per frame",
-              "description": "Mean time per frame over the 600-step camera path, the camera moved on every render event, vsync and the frame-rate limit off. Every tile the cold pan loaded is resident; tiles only needed at intermediate camera states are still requested and abandoned as the camera moves on, and those requests are counted beside the timings and included in the frame time.",
-              "unit": "ms",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 6.5,
-                  "samples": [
-                    6.556,
-                    6.547,
-                    6.504,
-                    6.135,
-                    6.168,
-                    6.552,
-                    6.583,
-                    7.952,
-                    6.279,
-                    6.247,
-                    6.404,
-                    6.261,
-                    6.416,
-                    6.295,
-                    6.613
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 2.93,
-                  "samples": [
-                    2.944,
-                    2.857,
-                    2.883,
-                    2.908,
-                    2.903,
-                    2.899,
-                    2.913,
-                    3.233,
-                    3.012,
-                    2.903,
-                    2.883,
-                    2.886,
-                    2.9,
-                    3.02,
-                    2.879
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 2.87,
-                  "samples": [
-                    2.843,
-                    2.892,
-                    3.049,
-                    2.901,
-                    2.845,
-                    2.825,
-                    2.783,
-                    2.767,
-                    2.824,
-                    2.963,
-                    2.763,
-                    3.001,
-                    2.806,
-                    2.814,
-                    2.975
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            }
-          ]
-        },
-        {
-          "id": "memory",
-          "title": "Memory",
-          "deck": "Private bytes of the renderer and GPU processes, fresh browser process per sample, minus a blank-page baseline.",
-          "unit": "MB",
-          "lowerIsBetter": true,
-          "verdict": {
-            "winnerId": "maplibre-gl-5",
-            "headline": "MapLibre GL JS 5 held 857 MB over baseline after the camera path; Mapbox GL JS 1.13 held 1302 MB (1.52x)",
-            "summary": "Renderer plus GPU process memory over a blank-page baseline after the camera path, one fresh browser process per sample."
-          },
-          "candidates": [
-            {
-              "id": "mapbox-gl-1-13",
-              "name": "Mapbox GL JS 1.13",
-              "version": "1.13.3",
-              "color": "#4264FB",
-              "homepage": "https://github.com/mapbox/mapbox-gl-js/tree/v1.13.3",
-              "statistics": {
-                "medianMs": 1291.61,
-                "meanMs": 1302.391,
-                "minMs": 1194.83,
-                "maxMs": 1513.12
-              },
-              "samplesMs": [
-                1339.92,
-                1295.52,
-                1194.83,
-                1270.3,
-                1291.61,
-                1428.01,
-                1289.94,
-                1195.66,
-                1235.06,
-                1202.83,
-                1258.99,
-                1305.07,
-                1339,
-                1376,
-                1513.12
-              ],
-              "metrics": {
-                "after-idle-mean": {
-                  "value": 257.6,
-                  "unit": "MB",
-                  "label": "Renderer + GPU process over baseline after first idle, mean"
-                },
-                "after-path-mean": {
-                  "value": 1302.4,
-                  "unit": "MB",
-                  "label": "Renderer + GPU process over baseline after the camera path, mean"
-                },
-                "renderer-after-path": {
-                  "value": 699.6,
-                  "unit": "MB",
-                  "label": "Renderer process over baseline after the camera path"
-                },
-                "gpu-after-path": {
-                  "value": 602.8,
-                  "unit": "MB",
-                  "label": "GPU process over baseline after the camera path"
-                },
-                "js-heap-after-idle": {
-                  "value": 12.1,
-                  "unit": "MB",
-                  "label": "JS heap (main thread only; tile data lives in workers) after first idle"
-                },
-                "js-heap-after-path": {
-                  "value": 12.1,
-                  "unit": "MB",
-                  "label": "JS heap (main thread only; tile data lives in workers) after the camera path"
-                },
-                "memory-samples": {
-                  "value": 15,
-                  "unit": "samples",
-                  "label": "Memory samples measured"
-                },
-                "browser-relaunches": {
-                  "value": 0,
-                  "unit": "relaunches",
-                  "label": "Fresh browsers that died and were relaunched during memory sampling"
-                }
-              }
-            },
-            {
-              "id": "maplibre-gl-5",
-              "name": "MapLibre GL JS 5",
-              "version": "5.24.1",
-              "color": "#295DAA",
-              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
-              "statistics": {
-                "medianMs": 854.43,
-                "meanMs": 856.668,
-                "minMs": 828.89,
-                "maxMs": 887.54
-              },
-              "samplesMs": [
-                887.54,
-                854.43,
-                830.54,
-                833.63,
-                865.74,
-                877.92,
-                853.95,
-                887.48,
-                843,
-                841.64,
-                828.89,
-                868.57,
-                860.07,
-                877.9,
-                838.72
-              ],
-              "metrics": {
-                "after-idle-mean": {
-                  "value": 155,
-                  "unit": "MB",
-                  "label": "Renderer + GPU process over baseline after first idle, mean"
-                },
-                "after-path-mean": {
-                  "value": 856.7,
-                  "unit": "MB",
-                  "label": "Renderer + GPU process over baseline after the camera path, mean"
-                },
-                "renderer-after-path": {
-                  "value": 304.6,
-                  "unit": "MB",
-                  "label": "Renderer process over baseline after the camera path"
-                },
-                "gpu-after-path": {
-                  "value": 552.1,
-                  "unit": "MB",
-                  "label": "GPU process over baseline after the camera path"
-                },
-                "js-heap-after-idle": {
-                  "value": 10.1,
-                  "unit": "MB",
-                  "label": "JS heap (main thread only; tile data lives in workers) after first idle"
-                },
-                "js-heap-after-path": {
-                  "value": 10.1,
-                  "unit": "MB",
-                  "label": "JS heap (main thread only; tile data lives in workers) after the camera path"
-                },
-                "memory-samples": {
-                  "value": 15,
-                  "unit": "samples",
-                  "label": "Memory samples measured"
-                },
-                "browser-relaunches": {
-                  "value": 0,
-                  "unit": "relaunches",
-                  "label": "Fresh browsers that died and were relaunched during memory sampling"
-                }
-              }
-            },
-            {
-              "id": "maplibre-gl-6",
-              "name": "MapLibre GL JS 6",
-              "version": "6.18.0",
-              "color": "#3FB1CE",
-              "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
-              "statistics": {
-                "medianMs": 1030.41,
-                "meanMs": 1055.201,
-                "minMs": 953.87,
-                "maxMs": 1176.76
-              },
-              "samplesMs": [
-                1103.46,
-                1030.41,
-                998.6,
-                1079.97,
-                1045.03,
-                1176.76,
-                1158.53,
-                1003.22,
-                1008.96,
-                1017.4,
-                1138.22,
-                977.91,
-                953.87,
-                962.03,
-                1173.65
-              ],
-              "metrics": {
-                "after-idle-mean": {
-                  "value": 141.1,
-                  "unit": "MB",
-                  "label": "Renderer + GPU process over baseline after first idle, mean"
-                },
-                "after-path-mean": {
-                  "value": 1055.2,
-                  "unit": "MB",
-                  "label": "Renderer + GPU process over baseline after the camera path, mean"
-                },
-                "renderer-after-path": {
-                  "value": 534.2,
-                  "unit": "MB",
-                  "label": "Renderer process over baseline after the camera path"
-                },
-                "gpu-after-path": {
-                  "value": 521,
-                  "unit": "MB",
-                  "label": "GPU process over baseline after the camera path"
-                },
-                "js-heap-after-idle": {
-                  "value": 10.1,
-                  "unit": "MB",
-                  "label": "JS heap (main thread only; tile data lives in workers) after first idle"
-                },
-                "js-heap-after-path": {
-                  "value": 10.1,
-                  "unit": "MB",
-                  "label": "JS heap (main thread only; tile data lives in workers) after the camera path"
-                },
-                "memory-samples": {
-                  "value": 15,
-                  "unit": "samples",
-                  "label": "Memory samples measured"
-                },
-                "browser-relaunches": {
-                  "value": 0,
-                  "unit": "relaunches",
-                  "label": "Fresh browsers that died and were relaunched during memory sampling"
-                }
-              }
-            }
-          ],
-          "tests": [
-            {
-              "id": "memory-after-idle",
-              "title": "After first idle",
-              "description": "Renderer and GPU process memory over a blank page, once the initial view has settled.",
-              "unit": "MB",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 257.6,
-                  "samples": [
-                    312.18,
-                    236.04,
-                    239.95,
-                    267.02,
-                    247.98,
-                    248.23,
-                    257.18,
-                    227.78,
-                    298.15,
-                    283.38,
-                    249.27,
-                    278.44,
-                    246.49,
-                    245.63,
-                    226.48
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 155,
-                  "samples": [
-                    162.59,
-                    164.63,
-                    163.34,
-                    152.64,
-                    145.56,
-                    153.72,
-                    161.2,
-                    141.55,
-                    155.21,
-                    145.94,
-                    159.25,
-                    145.73,
-                    153.56,
-                    155.06,
-                    165.47
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 141.1,
-                  "samples": [
-                    139.26,
-                    143.5,
-                    144.21,
-                    139.24,
-                    138.63,
-                    140.2,
-                    136.74,
-                    140.02,
-                    142.12,
-                    140.1,
-                    139.36,
-                    145.28,
-                    136.95,
-                    146.21,
-                    145
-                  ]
-                }
-              ],
-              "statistic": "mean"
-            },
-            {
-              "id": "memory-after-path",
-              "title": "After the camera path",
-              "description": "Renderer and GPU process memory over a blank page after the 60-view cold pan, with each library's default tile cache.",
-              "unit": "MB",
-              "lowerIsBetter": true,
-              "results": [
-                {
-                  "candidateId": "mapbox-gl-1-13",
-                  "value": 1302.4,
-                  "samples": [
-                    1339.92,
-                    1295.52,
-                    1194.83,
-                    1270.3,
-                    1291.61,
-                    1428.01,
-                    1289.94,
-                    1195.66,
-                    1235.06,
-                    1202.83,
-                    1258.99,
-                    1305.07,
-                    1339,
-                    1376,
-                    1513.12
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-5",
-                  "value": 856.7,
-                  "samples": [
-                    887.54,
-                    854.43,
-                    830.54,
-                    833.63,
-                    865.74,
-                    877.92,
-                    853.95,
-                    887.48,
-                    843,
-                    841.64,
-                    828.89,
-                    868.57,
-                    860.07,
-                    877.9,
-                    838.72
-                  ]
-                },
-                {
-                  "candidateId": "maplibre-gl-6",
-                  "value": 1055.2,
-                  "samples": [
-                    1103.46,
-                    1030.41,
-                    998.6,
-                    1079.97,
-                    1045.03,
-                    1176.76,
-                    1158.53,
-                    1003.22,
-                    1008.96,
-                    1017.4,
-                    1138.22,
-                    977.91,
-                    953.87,
-                    962.03,
-                    1173.65
                   ]
                 }
               ],
