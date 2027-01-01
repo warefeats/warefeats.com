@@ -1,7 +1,7 @@
 {
   "js-linter-tools": {
     "repo": "warefeats/js-linter-tools",
-    "ref": "a6f87b020e3411efe972397eb046b06e96f6cab4"
+    "ref": "f590c40fe1603ebced587f1d27360fbb5f704f40"
   },
   "http-caching-proxies": {
     "repo": "warefeats/http-caching-proxies",
