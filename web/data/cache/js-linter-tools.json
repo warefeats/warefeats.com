@@ -241,6 +241,139 @@
       ]
     },
     {
+      "id": "2027-01-01-radeon-680m-win11",
+      "label": "Ryzen 7 6800H / Windows 11, 2027-01-01",
+      "fleet": true,
+      "environment": {
+        "machine": "BOSGAME EffiZen ARB19B mini PC",
+        "chip": "AMD Ryzen 7 6800H with Radeon Graphics",
+        "cores": "8 cores / 16 threads",
+        "memory": "24 GB at 4800 MT/s",
+        "os": "Microsoft Windows 11 Pro 26H2 (build 26300)",
+        "arch": "x64",
+        "runtime": "Node 24.22.2 (ESLint, and Biome's launcher); Biome native binary; Bun 1.4.0 harness",
+        "node": "24.22.2"
+      },
+      "protocol": {
+        "warmups": 3,
+        "runs": 20,
+        "processModel": "A new CLI process for every measured pass, started in the corpus folder; candidates interleaved and rotated each pass",
+        "cacheState": "Warm filesystem cache after 3 unmeasured passes",
+        "output": "Diagnostics produced and redirected away from the terminal"
+      },
+      "publishedAt": "2027-01-01",
+      "candidates": [
+        {
+          "id": "eslint",
+          "name": "ESLint 9",
+          "version": "9.39.5",
+          "statistics": {
+            "medianMs": 1677.2,
+            "meanMs": 1671.4,
+            "minMs": 1618.6,
+            "maxMs": 1721
+          },
+          "samplesMs": [
+            1692.1,
+            1661.3,
+            1702.5,
+            1643.3,
+            1618.6,
+            1697.7,
+            1721,
+            1686.9,
+            1639.9,
+            1629.7,
+            1705.2,
+            1680.2,
+            1647.9,
+            1625.2,
+            1696.3,
+            1701.9,
+            1674.1,
+            1669.7,
+            1647.8,
+            1687.4
+          ],
+          "logo": "/logos/eslint.svg",
+          "homepage": "https://eslint.org",
+          "color": "#4B32C3"
+        },
+        {
+          "id": "eslint-10",
+          "name": "ESLint 10",
+          "version": "10.17.0",
+          "statistics": {
+            "medianMs": 1348.6,
+            "meanMs": 1362.6,
+            "minMs": 1327.5,
+            "maxMs": 1440.9
+          },
+          "samplesMs": [
+            1327.5,
+            1341.4,
+            1357.8,
+            1333.8,
+            1332.6,
+            1338.7,
+            1336.2,
+            1340.1,
+            1328.8,
+            1428.5,
+            1345.3,
+            1417.1,
+            1440.9,
+            1412.6,
+            1332.4,
+            1392.5,
+            1351.9,
+            1373.2,
+            1367.2,
+            1354.2
+          ],
+          "logo": "/logos/eslint.svg",
+          "homepage": "https://eslint.org",
+          "color": "#8080F2"
+        },
+        {
+          "id": "biome",
+          "name": "Biome",
+          "version": "2.6.12",
+          "statistics": {
+            "medianMs": 170,
+            "meanMs": 169.7,
+            "minMs": 154.4,
+            "maxMs": 179.4
+          },
+          "samplesMs": [
+            171.6,
+            173.2,
+            154.4,
+            169.7,
+            164.7,
+            174.5,
+            174,
+            173.8,
+            162.8,
+            168.1,
+            179.4,
+            173.1,
+            177.1,
+            163.9,
+            173.3,
+            168,
+            164,
+            170.3,
+            169.1,
+            169.2
+          ],
+          "logo": "/logos/biome.svg",
+          "homepage": "https://biomejs.dev",
+          "color": "#60A5FA"
+        }
+      ]
+    },
+    {
       "id": "2026-11-11-radeon-680m-win11-3",
       "label": "Ryzen 7 6800H / Windows 11, 2026-11-11",
       "fleet": true,
